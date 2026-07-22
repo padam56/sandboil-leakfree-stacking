@@ -1,0 +1,17 @@
+# Versions are those the reported results were produced with.
+# Newer minors are generally fine; albumentations 2.x is required (the
+# augmentation pipeline uses the 2.x API and will not run under 1.x).
+torch==2.11.0
+segmentation-models-pytorch==0.5.0
+albumentations==2.0.8
+scikit-learn==1.8.0
+numpy==2.3.5
+opencv-python-headless==4.13.0
+Pillow==12.2.0
+matplotlib==3.10.9
+scipy==1.17.1
+
+# optional, per script:
+#   sam_zeroshot.py            -> transformers (SAM 2.1 Hiera-L)
+#   select_variations.py       -> open_clip_torch or transformers (CLIP scoring)
+#   xgboost / the meta-learner grid in meta_grid.py -> xgboost
