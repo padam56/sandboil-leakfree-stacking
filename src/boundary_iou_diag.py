@@ -7,12 +7,13 @@ climbs toward 0.70 as we forgive a 1-3 px rim, the ceiling is LABEL fuzz, not th
 model -- an honest path to a higher number (refine eval labels), not a hack.
 Also reports a bootstrap 95% CI so we know what is signal vs the 51-image noise.
 
-CPU-only; no GPU needed. Usage: python scripts/boundary_iou_diag.py
+CPU-only; no GPU needed. Usage: python src/boundary_iou_diag.py
 """
 import os, sys
+from pathlib import Path
 import numpy as np, cv2, torch
 from PIL import Image
-sys.path.insert(0, "/home/pthapa/Dreambooth/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_segmenter as T
 
 CKPT = "/home/pthapa/Dreambooth/outputs/seg/Unet_tu-convnext_small_scse_s42/best.pth"

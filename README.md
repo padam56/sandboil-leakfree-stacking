@@ -38,7 +38,7 @@ within the test-set bootstrap interval.
 ## Layout
 
 ```
-scripts/
+src/
   train_segmenter.py                 per-architecture training driver
   stack_kfold.py                     fold construction, leak-free filter,
                                      OOF cube, temperature fitting, meta-learner
@@ -63,11 +63,10 @@ scripts/
   score_negatives_with_sandboilnet.py  confusion scoring for hard negatives
   build_per_generator_pools.sh       per-generator source-tagged pools
   select_variations.py               quality/diversity selector for synthetic pools
-  predict_champion_masks.py          inference with the champion segmenter
-
-figures/                             every figure in the paper, regenerated
-                                     from the released cubes and manifests
 ```
+
+Modules import each other as flat siblings (`from train_segmenter import ...`),
+so `src/` is intentionally not split into subpackages.
 
 ---
 
@@ -100,18 +99,15 @@ are built against a 204-length index, so a different split will not align.
 
 ```bash
 # 1. train one architecture (roughly 4 min on an H100 NVL)
-python scripts/train_segmenter.py --arch UnetPlusPlus --encoder efficientnet-b4 \
+python src/train_segmenter.py --arch UnetPlusPlus --encoder efficientnet-b4 \
     --out outputs/seg/unetpp_effb4
 
 # 2. full five-fold, five-architecture cross-validation with the leak-free
 #    filter, calibration, and stacking (roughly 1.7 h for all 25 trainings)
-python scripts/stack_kfold.py --aug-dir /path/to/source_tagged_synth
+python src/stack_kfold.py --aug-dir /path/to/source_tagged_synth
 
 # 3. evaluate the stacking matrix
-python scripts/stack_matrix_metrics.py
-
-# 4. regenerate the paper figures from the resulting cubes
-python figures/build_results_figs.py
+python src/stack_matrix_metrics.py
 ```
 
 Every reported number is determined by three identifiers: the fold partition
